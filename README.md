@@ -1,27 +1,15 @@
 # Radar de Viento BA
 
-Tablero independiente que reúne 23 estaciones de la red MAPBA, con mapa de viento, ranking por variable, buscador y exportación CSV.
+Demo creada por **Matias Petroccello**. [Abrir el tablero](https://observatorio-meteo-bonaerense.pebblylute3.chatgpt.site/).
 
-[Ver demo pública](https://observatorio-meteo-bonaerense.pebblylute3.chatgpt.site/)
+Compara las mediciones publicadas por la [red provincial MAPBA](https://apps.ambiente.gba.gob.ar/estaciones-meteorologicas/) en un mapa, un ranking y una tabla descargable. En el mapa, cada flecha apunta hacia donde sopla el viento y muestra la velocidad en km/h. La ficha de la estación indica de dónde viene el viento y la hora del dato. No hay una capa de pronóstico.
 
-## Ejecutar en local
+## Probar o publicar
 
-Con Python 3, desde la raíz:
+- Para ver la interfaz con un corte de respaldo, servir `dist/` por HTTP (por ejemplo, `python3 -m http.server --directory dist 8000`). El modo estático no consulta la Provincia en vivo.
+- Para una instalación con datos en vivo, ejecutar `node build.mjs` desde la raíz (Node.js 22 o superior, sin dependencias de npm). El archivo `build/worker.mjs` es un Worker ES module listo para desplegar como entrada en un entorno compatible con Cloudflare Workers. Publica los archivos del tablero y `/api/stations` en el mismo origen. No requiere claves para consultar la fuente pública.
+- La consulta se actualiza cada cinco minutos mientras el tablero está abierto. Si falla la fuente, se muestra explícitamente un corte anterior. La hora de consulta es distinta de la hora de medición. Este prototipo no emite alertas operativas.
 
-```sh
-python3 -m http.server 8000 --directory dist
-```
+## Fuentes y licencias
 
-Abrí http://localhost:8000. No requiere claves, base de datos ni instalación de paquetes. La cartografía se carga desde el IGN; la tabla y los filtros funcionan aunque no haya cartografía.
-
-## Fuente y alcance
-
-La demo contiene un corte fijo del **14/12/2026 a las 19:55 ART** de la [Red de Estaciones Meteorológicas Automáticas MAPBA](https://apps.ambiente.gba.gob.ar/estaciones-meteorologicas/), del Ministerio de Ambiente de la Provincia de Buenos Aires. Incluye sólo las estaciones publicadas en ese visor. No es un pronóstico, no se actualiza en vivo y no emite alertas. La precipitación se muestra como la publica la fuente, sin asumir un período de acumulación.
-
-Para reproducir la extracción, guardá el HTML público de la fuente y pasalo a `python3 extract.py archivo.html`. El script produce JSON y verifica que el corte tenga las 23 estaciones esperadas, con identidad y coordenadas inequívocas.
-
-Cartografía: [IGN Argentina](https://www.ign.gob.ar/). Biblioteca: Leaflet 1.9.4, licencia BSD de dos cláusulas en `dist/LEAFLET-LICENSE.txt`. Los datos de origen conservan sus condiciones aplicables.
-
-## Licencia
-
-El código y la documentación propios de Radar de Viento BA se ofrecen bajo la [licencia MIT](LICENSE). Esta licencia no se extiende a las observaciones publicadas en `dist/stations.json`, a la cartografía del IGN ni a la biblioteca Leaflet, que conserva su licencia en `dist/LEAFLET-LICENSE.txt`.
+Código propio bajo licencia [MIT](LICENSE). La licencia no se extiende a datos de la Provincia ni a cartografía del [IGN](https://www.ign.gob.ar/). Leaflet tiene su propia [licencia](dist/LEAFLET-LICENSE.txt).
